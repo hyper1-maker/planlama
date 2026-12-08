@@ -1,0 +1,18 @@
+{
+  "name": "CNC Atölye — Üretim Planlama",
+  "short_name": "CNC Plan",
+  "description": "CNC tezgah ve iş kuyruğu bazlı 3 vardiyalı üretim planlama uygulaması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
