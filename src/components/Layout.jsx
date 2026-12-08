@@ -111,7 +111,7 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
       </header>
 
       {/* Ana İçerik */}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3.5 pt-4 pb-24 md:px-6 md:pt-6 md:pb-10">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-3.5 pt-4 pb-28 md:px-6 md:pt-6 md:pb-10">
         {children}
       </main>
 
@@ -120,7 +120,7 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
         aria-label="Mobil Navigasyon"
         className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/90 bg-white/95 backdrop-blur-md md:hidden pb-safe shadow-[0_-4px_16px_rgba(15,23,42,0.04)]"
       >
-        <div className="grid grid-cols-4 px-1 pt-1">
+        <div className="grid grid-cols-4 px-1 pt-1.5">
           {TABS.map((tab) => {
             const Icon = tab.icon
             const isActive = activeTab === tab.id
@@ -129,12 +129,19 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
                 key={tab.id}
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
-                className={`relative flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition-colors ${
+                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition-colors ${
                   isActive
                     ? 'text-slate-900'
                     : 'text-slate-400 active:bg-slate-100'
                 }`}
               >
+                <span
+                  className={`text-[11px] leading-none ${
+                    isActive ? 'font-bold text-slate-900' : 'font-medium text-slate-500'
+                  }`}
+                >
+                  {tab.label}
+                </span>
                 <div
                   className={`relative flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
                     isActive ? 'bg-slate-900 text-white' : 'bg-transparent'
@@ -147,13 +154,6 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
                     </span>
                   )}
                 </div>
-                <span
-                  className={`text-[11px] leading-none ${
-                    isActive ? 'font-semibold text-slate-900' : 'font-medium text-slate-500'
-                  }`}
-                >
-                  {tab.label}
-                </span>
               </button>
             )
           })}

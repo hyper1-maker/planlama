@@ -16,7 +16,7 @@ export default function Toast({ toast, onDismiss }) {
       : 'bg-slate-900 text-white border-slate-700'
 
   return (
-    <div className="fixed left-3 right-3 bottom-20 sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-sm z-50 pointer-events-none">
+    <div className="fixed left-3 right-3 bottom-24 md:bottom-6 sm:left-auto sm:right-6 sm:max-w-sm z-50 pointer-events-none">
       <div
         className={`pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 shadow-lg animate-sheet-up ${toneClass}`}
         role="status"
