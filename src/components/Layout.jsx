@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   CalendarClock,
   Cog,
@@ -14,6 +14,25 @@ const TABS = [
   { id: 'definitions', label: 'Tanımlar', fullLabel: 'Tanımlar', icon: Cpu },
   { id: 'settings', label: 'Ayarlar', fullLabel: 'Ayarlar', icon: SlidersHorizontal },
 ]
+
+function shouldIgnoreSwipe(target) {
+  if (!(target instanceof Element)) return false
+  if (target.closest('[role="dialog"], input, select, textarea, [data-no-swipe]')) {
+    return true
+  }
+
+  let el = target
+  while (el && el !== document.body) {
+    if (el.scrollWidth > el.clientWidth + 2) {
+      const style = window.getComputedStyle(el)
+      if (style.overflowX === 'auto' || style.overflowX === 'scroll') {
+        return true
+      }
+    }
+    el = el.parentElement
+  }
+  return false
+}
 
 function LiveStatusPill() {
   const [status, setStatus] = useState(() => getWorkshopLiveStatus(new Date()))
@@ -53,6 +72,114 @@ function LiveStatusPill() {
 }
 
 export default function Layout({ activeTab, onChangeTab, activeMachineCount, children }) {
+  const [dragX, setDragX] = useState(0)
+  const [slideDir, setSlideDir] = useState(null) // 'left' | 'right' | null
+  const swipeRef = useRef({
+    active: false,
+    locked: null, // 'horizontal' | 'vertical' | null
+    startX: 0,
+    startY: 0,
+    startTime: 0,
+  })
+
+  const currentTabIndex = TABS.findIndex((t) => t.id === activeTab)
+
+  const navigateToTab = (nextTabId, direction = null) => {
+    if (nextTabId === activeTab) return
+    setSlideDir(direction)
+    onChangeTab(nextTabId)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const handleTouchStart = (e) => {
+    if (e.touches.length !== 1) return
+    if (shouldIgnoreSwipe(e.target)) return
+    const touch = e.touches[0]
+    swipeRef.current = {
+      active: true,
+      locked: null,
+      startX: touch.clientX,
+      startY: touch.clientY,
+      startTime: Date.now(),
+    }
+  }
+
+  const handleTouchMove = (e) => {
+    const state = swipeRef.current
+    if (!state.active || e.touches.length !== 1) return
+
+    const touch = e.touches[0]
+    const dx = touch.clientX - state.startX
+    const dy = touch.clientY - state.startY
+
+    if (!state.locked) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return
+      if (Math.abs(dy) > Math.abs(dx) * 0.85) {
+        state.locked = 'vertical'
+        state.active = false
+        setDragX(0)
+        return
+      }
+      if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+        state.locked = 'horizontal'
+      } else {
+        return
+      }
+    }
+
+    if (state.locked === 'horizontal') {
+      const goingNext = dx < 0
+      const atEdge =
+        (goingNext && currentTabIndex >= TABS.length - 1) ||
+        (!goingNext && currentTabIndex <= 0)
+      const damping = atEdge ? 0.14 : 0.38
+      const clamped = Math.max(-52, Math.min(52, dx * damping))
+      setDragX(clamped)
+    }
+  }
+
+  const handleTouchEnd = (e) => {
+    const state = swipeRef.current
+    if (!state.active) {
+      setDragX(0)
+      return
+    }
+
+    const touch = e.changedTouches[0]
+    const dx = touch ? touch.clientX - state.startX : 0
+    const dy = touch ? touch.clientY - state.startY : 0
+    const elapsed = Date.now() - state.startTime
+    const wasHorizontal = state.locked === 'horizontal'
+
+    state.active = false
+    state.locked = null
+    setDragX(0)
+
+    if (!wasHorizontal) return
+
+    const isStrongSwipe = Math.abs(dx) >= 58 || (Math.abs(dx) >= 34 && elapsed < 260)
+    if (!isStrongSwipe || Math.abs(dx) < Math.abs(dy) * 1.35) return
+
+    if (dx < 0 && currentTabIndex < TABS.length - 1) {
+      navigateToTab(TABS[currentTabIndex + 1].id, 'right')
+    } else if (dx > 0 && currentTabIndex > 0) {
+      navigateToTab(TABS[currentTabIndex - 1].id, 'left')
+    }
+  }
+
+  const handleTouchCancel = () => {
+    swipeRef.current.active = false
+    swipeRef.current.locked = null
+    setDragX(0)
+  }
+
+  const slideAnimClass =
+    slideDir === 'right'
+      ? 'animate-slide-from-right'
+      : slideDir === 'left'
+        ? 'animate-slide-from-left'
+        : ''
+
   return (
     <div className="min-h-dvh flex flex-col bg-slate-50 text-slate-900">
       {/* Üst Bar (Hem mobil hem masaüstü) */}
@@ -61,7 +188,7 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
           {/* Logo & Başlık */}
           <button
             type="button"
-            onClick={() => onChangeTab('plan')}
+            onClick={() => navigateToTab('plan')}
             className="flex items-center gap-2.5 text-left min-h-[44px]"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-xs">
@@ -86,7 +213,7 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => onChangeTab(tab.id)}
+                  onClick={() => navigateToTab(tab.id)}
                   className={`flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${
                     isActive
                       ? 'bg-white text-slate-900 shadow-xs'
@@ -110,9 +237,25 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
         </div>
       </header>
 
-      {/* Ana İçerik */}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3.5 pt-4 pb-28 md:px-6 md:pt-6 md:pb-10">
-        {children}
+      {/* Ana İçerik (Mobilde sağa/sola kaydırma destekli) */}
+      <main
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
+        className="mx-auto w-full max-w-5xl flex-1 px-3.5 pt-4 pb-28 md:px-6 md:pt-6 md:pb-10 touch-pan-y overflow-x-clip"
+      >
+        <div
+          key={activeTab}
+          className={slideAnimClass}
+          style={
+            dragX !== 0
+              ? { transform: `translateX(${dragX}px)`, transition: 'none' }
+              : { transition: 'transform 160ms ease-out' }
+          }
+        >
+          {children}
+        </div>
       </main>
 
       {/* Mobil Alt Navigasyon Çubuğu */}
@@ -128,7 +271,7 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => onChangeTab(tab.id)}
+                onClick={() => navigateToTab(tab.id)}
                 className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition-colors ${
                   isActive
                     ? 'text-slate-900'
