@@ -181,9 +181,9 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
         : ''
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-dvh flex flex-col bg-[#e5eaf0] text-slate-900">
       {/* Üst Bar (Hem mobil hem masaüstü) */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-300/80 bg-white/95 backdrop-blur-md shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
         <div className="mx-auto flex h-14 md:h-16 max-w-5xl items-center justify-between gap-3 px-4">
           {/* Logo & Başlık */}
           <button
@@ -261,7 +261,7 @@ export default function Layout({ activeTab, onChangeTab, activeMachineCount, chi
       {/* Mobil Alt Navigasyon Çubuğu */}
       <nav
         aria-label="Mobil Navigasyon"
-        className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/90 bg-white/95 backdrop-blur-md md:hidden pb-safe shadow-[0_-4px_16px_rgba(15,23,42,0.04)]"
+        className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-300/80 bg-white/95 backdrop-blur-md md:hidden pb-safe shadow-[0_-4px_16px_rgba(15,23,42,0.08)]"
       >
         <div className="grid grid-cols-4 px-1 pt-1.5">
           {TABS.map((tab) => {

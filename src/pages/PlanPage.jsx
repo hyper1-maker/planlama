@@ -146,10 +146,10 @@ export default function PlanPage({
             <button
               type="button"
               onClick={() => setFilter('all')}
-              className={`rounded-2xl border p-3 text-left transition-all ${
+              className={`rounded-2xl border p-3 text-left transition-all shadow-[0_1px_2px_rgba(15,23,42,0.05)] ${
                 filter === 'all'
                   ? 'border-slate-900 bg-white ring-1 ring-slate-900'
-                  : 'border-slate-200/90 bg-white hover:border-slate-300'
+                  : 'border-slate-300/80 bg-white hover:border-slate-400'
               }`}
             >
               <div className="text-[11px] font-medium text-slate-500">Toplam Tezgah</div>
@@ -161,10 +161,10 @@ export default function PlanPage({
             <button
               type="button"
               onClick={() => setFilter('active')}
-              className={`rounded-2xl border p-3 text-left transition-all ${
+              className={`rounded-2xl border p-3 text-left transition-all shadow-[0_1px_2px_rgba(15,23,42,0.05)] ${
                 filter === 'active'
                   ? 'border-slate-900 bg-white ring-1 ring-slate-900'
-                  : 'border-slate-200/90 bg-white hover:border-slate-300'
+                  : 'border-slate-300/80 bg-white hover:border-slate-400'
               }`}
             >
               <div className="text-[11px] font-medium text-emerald-700">Çalışan</div>
@@ -183,10 +183,10 @@ export default function PlanPage({
             <button
               type="button"
               onClick={() => setFilter('idle')}
-              className={`rounded-2xl border p-3 text-left transition-all ${
+              className={`rounded-2xl border p-3 text-left transition-all shadow-[0_1px_2px_rgba(15,23,42,0.05)] ${
                 filter === 'idle'
                   ? 'border-slate-900 bg-white ring-1 ring-slate-900'
-                  : 'border-slate-200/90 bg-white hover:border-slate-300'
+                  : 'border-slate-300/80 bg-white hover:border-slate-400'
               }`}
             >
               <div className="text-[11px] font-medium text-slate-500">Boşta</div>
@@ -210,10 +210,10 @@ export default function PlanPage({
                 return (
                   <article
                     key={machine.id}
-                    className="flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden"
+                    className="flex flex-col rounded-2xl border border-slate-300/80 bg-white shadow-[0_2px_6px_rgba(15,23,42,0.06)] overflow-hidden"
                   >
                     {/* Tezgah Üst Şeridi */}
-                    <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
+                    <div className="flex items-center justify-between gap-2 border-b border-slate-200/90 bg-slate-100/75 px-4 py-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <h2 className="text-base font-bold text-slate-900 truncate">
@@ -238,7 +238,7 @@ export default function PlanPage({
                       <button
                         type="button"
                         onClick={() => onOpenNewPlan(machine.id)}
-                        className="flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 active:bg-slate-200 transition-colors"
+                        className="flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl border border-slate-300/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 active:bg-slate-100 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>{activePlan ? 'Sıradaki İş' : 'İş Ekle'}</span>
@@ -248,19 +248,19 @@ export default function PlanPage({
                     {/* Aktif İş (Yaptığı İş) */}
                     <div className="p-4 flex-1 space-y-3.5">
                       {!activePlan ? (
-                        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-5 text-center">
+                        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-100/75 px-4 py-5 text-center">
                           <p className="text-sm text-slate-500">Bu tezgahta planlı iş yok.</p>
                           <button
                             type="button"
                             onClick={() => onOpenNewPlan(machine.id)}
-                            className="mt-2.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-50"
+                            className="mt-2.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-50"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             <span>İlk İşi Planla</span>
                           </button>
                         </div>
                       ) : (
-                        <div className="rounded-xl border border-slate-900/15 bg-slate-50/80 p-3.5 space-y-3">
+                        <div className="rounded-xl border border-emerald-200/90 bg-emerald-50/45 p-3.5 space-y-3">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
@@ -308,7 +308,7 @@ export default function PlanPage({
                           </div>
 
                           {/* Vurgulu Tahmini Bitiş Kutusu */}
-                          <div className="rounded-xl bg-white border border-slate-200/90 p-3">
+                          <div className="rounded-xl bg-white border border-emerald-200/80 p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                                 Tahmini Bitiş
@@ -397,11 +397,11 @@ export default function PlanPage({
                               return (
                                 <div
                                   key={qPlan.id}
-                                  className="rounded-xl border border-slate-200 bg-white p-3 space-y-2"
+                                  className="rounded-xl border border-slate-200/95 bg-slate-100/75 p-3 space-y-2"
                                 >
                                   <div className="flex items-start justify-between gap-2">
                                     <div className="flex items-start gap-2 min-w-0">
-                                      <span className="mt-0.5 flex h-5 min-w-[22px] shrink-0 items-center justify-center rounded-md bg-slate-100 px-1 text-[11px] font-bold text-slate-700 tabular-nums">
+                                      <span className="mt-0.5 flex h-5 min-w-[22px] shrink-0 items-center justify-center rounded-md bg-slate-200 px-1 text-[11px] font-bold text-slate-800 tabular-nums">
                                         #{qPlan.siraNo}
                                       </span>
                                       <div className="min-w-0">
@@ -453,7 +453,7 @@ export default function PlanPage({
                                   </div>
 
                                   {/* Başlangıç -> Bitiş Satırı */}
-                                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-xs tabular-nums">
+                                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-white px-2.5 py-2 text-xs tabular-nums">
                                     <div className="flex items-center gap-1.5 text-slate-600">
                                       <Clock className="h-3.5 w-3.5 text-slate-400" />
                                       <span>
@@ -509,7 +509,7 @@ export default function PlanPage({
 
           {/* Tamamlanan İşler Geçmişi (Açılır/Kapanır) */}
           {completedPlans.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <section className="rounded-2xl border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)] overflow-hidden">
               <button
                 type="button"
                 onClick={() => setShowCompleted((v) => !v)}

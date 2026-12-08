@@ -227,7 +227,7 @@ export default function DefinitionsPage({
       </div>
 
       {/* 2 Sade Alt Sekme */}
-      <div className="grid grid-cols-2 rounded-2xl bg-slate-200/70 p-1">
+      <div className="grid grid-cols-2 rounded-2xl border border-slate-300/70 bg-slate-300/55 p-1">
         <button
           type="button"
           onClick={() => {
@@ -313,7 +313,7 @@ export default function DefinitionsPage({
               return (
                 <div
                   key={machine.id}
-                  className="flex items-stretch rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden"
+                  className="flex items-stretch rounded-2xl border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -351,7 +351,7 @@ export default function DefinitionsPage({
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
                   </button>
 
-                  <div className="flex items-center gap-1 border-l border-slate-100 px-2 bg-slate-50/50">
+                  <div className="flex items-center gap-1 border-l border-slate-200/80 px-2 bg-slate-100/75">
                     <button
                       type="button"
                       onClick={() => openEditMachineModal(machine)}
@@ -406,7 +406,7 @@ export default function DefinitionsPage({
               return (
                 <div
                   key={job.id}
-                  className="flex items-stretch rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden"
+                  className="flex items-stretch rounded-2xl border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -447,7 +447,7 @@ export default function DefinitionsPage({
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
                   </button>
 
-                  <div className="flex items-center gap-1 border-l border-slate-100 px-2 bg-slate-50/50">
+                  <div className="flex items-center gap-1 border-l border-slate-200/80 px-2 bg-slate-100/75">
                     <button
                       type="button"
                       onClick={() => openEditJobModal(job)}

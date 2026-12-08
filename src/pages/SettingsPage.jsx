@@ -51,8 +51,8 @@ export default function SettingsPage({
       </div>
 
       {/* Vardiya ve Mola Referans Tablosu */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-        <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3.5">
+      <section className="rounded-2xl border border-slate-300/80 bg-white overflow-hidden shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
+        <div className="flex items-center gap-2 border-b border-slate-200/90 bg-slate-100/80 px-4 py-3.5">
           <Clock className="h-4 w-4 text-slate-700" />
           <h2 className="text-sm sm:text-base font-bold text-slate-900">
             Vardiya ve Yemek Molası Referans Tablosu
@@ -118,16 +118,16 @@ export default function SettingsPage({
       </section>
 
       {/* Tatil ve Hesaplama Kuralı Özeti */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white p-4 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-        <div className="flex items-center gap-2">
+      <section className="rounded-2xl border border-slate-300/80 bg-white overflow-hidden shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
+        <div className="flex items-center gap-2 border-b border-slate-200/90 bg-slate-100/80 px-4 py-3.5">
           <Info className="h-4 w-4 text-slate-700" />
           <h2 className="text-sm sm:text-base font-bold text-slate-900">
             Tatil ve Hesaplama Kuralları
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600">
-          <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 text-xs sm:text-sm text-slate-600">
+          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-100/75 p-3">
             <CalendarOff className="h-4 w-4 shrink-0 text-slate-700 mt-0.5" />
             <div>
               <div className="font-semibold text-slate-900">Hafta Başlangıcı ve Pazar Tatili</div>
@@ -139,7 +139,7 @@ export default function SettingsPage({
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3">
+          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-100/75 p-3">
             <Clock className="h-4 w-4 shrink-0 text-slate-700 mt-0.5" />
             <div>
               <div className="font-semibold text-slate-900">Dakika Bazlı Mola Atlaması</div>
@@ -149,7 +149,7 @@ export default function SettingsPage({
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3">
+          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-100/75 p-3">
             <Link2 className="h-4 w-4 shrink-0 text-slate-700 mt-0.5" />
             <div>
               <div className="font-semibold text-slate-900">Zincirleme İş Kuyruğu</div>
@@ -159,7 +159,7 @@ export default function SettingsPage({
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3">
+          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-100/75 p-3">
             <Lock className="h-4 w-4 shrink-0 text-slate-700 mt-0.5" />
             <div>
               <div className="font-semibold text-slate-900">Sabitlenen Zamanlar</div>
@@ -172,29 +172,30 @@ export default function SettingsPage({
       </section>
 
       {/* Veri Yönetimi */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white p-4 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-        <div className="flex items-center gap-2">
+      <section className="rounded-2xl border border-slate-300/80 bg-white overflow-hidden shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
+        <div className="flex items-center gap-2 border-b border-slate-200/90 bg-slate-100/80 px-4 py-3.5">
           <Database className="h-4 w-4 text-slate-700" />
           <h2 className="text-sm sm:text-base font-bold text-slate-900">
             Veri Yönetimi (Tarayıcı Hafızası)
           </h2>
         </div>
 
+        <div className="p-4 space-y-4">
         {/* Kayıt Özeti */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-100/80 p-2.5">
             <div className="text-lg font-bold text-slate-900">{machines.length}</div>
             <div className="text-[11px] text-slate-500">Makine</div>
           </div>
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-100/80 p-2.5">
             <div className="text-lg font-bold text-slate-900">{jobs.length}</div>
             <div className="text-[11px] text-slate-500">İş / Parça</div>
           </div>
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-100/80 p-2.5">
             <div className="text-lg font-bold text-slate-900">{activeCount + queuedCount}</div>
             <div className="text-[11px] text-slate-500">Aktif + Sırada</div>
           </div>
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-100/80 p-2.5">
             <div className="text-lg font-bold text-slate-900">{completedCount}</div>
             <div className="text-[11px] text-slate-500">Tamamlanan</div>
           </div>
@@ -244,6 +245,7 @@ export default function SettingsPage({
             <Trash2 className="h-4 w-4" />
             <span>Tüm Verileri Sıfırla</span>
           </button>
+        </div>
         </div>
       </section>
     </div>

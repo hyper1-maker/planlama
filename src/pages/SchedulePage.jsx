@@ -294,7 +294,7 @@ export default function SchedulePage({
           ) : (
             <>
               {/* Özet Şeridi */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-xs font-medium text-slate-500">
@@ -305,14 +305,14 @@ export default function SchedulePage({
                       {summary.title}
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600 tabular-nums">
-                      <span className="rounded-lg bg-slate-100 px-2 py-0.5 font-semibold text-slate-800">
+                      <span className="rounded-lg bg-slate-100 border border-slate-200/80 px-2 py-0.5 font-semibold text-slate-800">
                         {summary.totalParts} Parça
                       </span>
                       <span>Net Süre: {formatDurationTR(summary.totalMinutes)}</span>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 sm:text-right shrink-0">
+                  <div className="rounded-xl border border-slate-200 bg-slate-100/90 px-3.5 py-2.5 sm:text-right shrink-0">
                     <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                       Genel Bitiş
                     </div>
@@ -370,10 +370,10 @@ export default function SchedulePage({
                   {groupedByDay.map((group) => (
                     <div
                       key={group.key}
-                      className="rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                      className="rounded-2xl border border-slate-300/80 bg-white overflow-hidden shadow-[0_2px_6px_rgba(15,23,42,0.06)]"
                     >
                       {/* Gün Başlığı */}
-                      <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4 py-2.5">
+                      <div className="flex items-center justify-between border-b border-slate-200/90 bg-slate-100/90 px-4 py-2.5">
                         <div className="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">
                           {group.gunAdi}, {group.tarihStr}
                         </div>
